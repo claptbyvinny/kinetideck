@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kinetideck"
+version = "0.2.0"
+description = "Animation-first PowerPoint workspace for AI agents"
+requires-python = ">=3.11"
+dependencies = [
+  "python-pptx>=1.0.2",
+  "Pillow>=11",
+  "numpy>=2.0",
+  "imageio-ffmpeg>=0.5",
+  "pywin32>=310; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+kd = "kinetideck.cli:main"
+kinetideck = "kinetideck.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["kinetideck*"]

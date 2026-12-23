@@ -1,0 +1,20 @@
+# Python / local environments
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+*.tmp
+
+# Generated outputs (decks, previews, rendered assets) — create with `kd build` / `kd demo`
+out/
+projects/*/out/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
