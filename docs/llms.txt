@@ -1,0 +1,35 @@
+# KinetiDeck
+
+> KinetiDeck is an animation-first PowerPoint workspace for AI agents: a Python
+> library and CLI that compile a code-defined timeline into fully editable
+> .pptx files with native PowerPoint animation XML, procedural soundtracks,
+> 60 fps motion graphics, and a preview/QA pipeline that runs without PowerPoint.
+
+## What it does
+
+- `kd` / `python -m kinetideck` CLI: scaffold, build, validate, review decks.
+- Native animation compiler: real PowerPoint effects (fade, fly, zoom, wipe,
+  spin, morph transitions, motion paths, triggers), verified against PowerPoint
+  ground-truth XML.
+- Procedural sound synthesis: soundtrack cues locked to timeline milliseconds.
+- Software preview renderer: preview video, storyboard contact sheets, motion
+  telemetry, review report — no Microsoft Office required.
+- AGENTS.md operating manual for AI agents; agent skill at `skills/kinetideck/`.
+
+## Sources
+
+- Docs: https://claptbyvinny.github.io/kinetideck/ (this site, served at /docs)
+- Repository: https://github.com/claptbyvinny/kinetideck
+- Releases (prebuilt decks + preview videos):
+  https://github.com/claptbyvinny/kinetideck/releases/latest
+- Agent skill: https://github.com/claptbyvinny/kinetideck/blob/main/skills/kinetideck/SKILL.md
+
+## Key facts
+
+- Python 3.11+, pure-Python package, cross-platform (Windows/macOS/Linux);
+  verified on Python 3.14.
+- Output is an editable .pptx — never an embedded video pretending to be a slide.
+- ffmpeg provided via imageio-ffmpeg; Microsoft PowerPoint optional (COM
+  validation / real-engine export only).
+- Public-domain/CC example decks: feature showcase, F-22 vs F-35 editorial,
+  Napoleon cinematic, Vietnam newspaper special.
