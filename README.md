@@ -1,6 +1,14 @@
 ﻿# KinetiDeck
 
+[![GitHub stars](https://img.shields.io/github/stars/claptbyvinny/kinetideck?style=flat-square)](https://github.com/claptbyvinny/kinetideck/stargazers)
+[![GitHub release](https://img.shields.io/github/v/release/claptbyvinny/kinetideck?style=flat-square)](https://github.com/claptbyvinny/kinetideck/releases/latest)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square)](https://www.python.org/)
+
 **An animation-first PowerPoint workspace for AI agents.**
+
+![KinetiDeck demo: native animations, 60 fps motion, procedural sound](assets/demo.gif)
+
+> Full-motion previews — [`demo_preview.mp4`](https://github.com/claptbyvinny/kinetideck/releases/download/v0.2.0/demo_preview.mp4) and three cinematic example decks in [Releases](../../releases/latest).
 
 KinetiDeck is a code-first deck builder, a verified native-animation compiler,
 a procedural sound studio, a frame-accurate motion renderer, and a

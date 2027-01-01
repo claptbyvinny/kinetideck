@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KinetiDeck — Animation-first PowerPoint workspace for AI agents</title>
+<meta name="description" content="KinetiDeck compiles a code-defined timeline into fully editable .pptx with native PowerPoint animations, procedural sound, 60 fps motion, and a preview/QA pipeline that runs without PowerPoint.">
+<style>
+  :root { --bg:#070B18; --bg2:#0B1220; --card:#131D38; --ink:#E2E8F0; --muted:#94A3B8; --accent:#5EEAD4; --amber:#FBBF24; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:linear-gradient(160deg,var(--bg),var(--bg2) 60%); color:var(--ink); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 24px; }
+  header { padding:96px 0 48px; text-align:center; }
+  h1 { font-size:64px; margin:0 0 12px; letter-spacing:-0.02em; color:var(--accent); }
+  .tag { font-size:22px; color:var(--ink); margin:0 0 8px; }
+  .sub { color:var(--muted); max-width:640px; margin:0 auto; }
+  .cta { margin:32px 0; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:12px 26px; border-radius:10px; text-decoration:none; font-weight:600; }
+  .btn-primary { background:var(--accent); color:#04211C; }
+  .btn-ghost { border:1px solid #334155; color:var(--ink); }
+  section { padding:40px 0; }
+  h2 { color:var(--ink); font-size:28px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid #1E293B; border-radius:14px; padding:20px; }
+  .card h3 { margin:0 0 8px; color:var(--accent); font-size:18px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  img.demo { width:100%; border-radius:14px; border:1px solid #1E293B; }
+  pre { background:#0B1220; border:1px solid #1E293B; border-radius:12px; padding:18px; overflow-x:auto; color:#A5F3FC; font-size:14px; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  .amber { color:var(--amber); }
+  footer { text-align:center; color:var(--muted); padding:48px 0 72px; }
+  footer a { color:var(--accent); text-decoration:none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>KinetiDeck</h1>
+    <p class="tag">Animation-first PowerPoint workspace for AI agents</p>
+    <p class="sub">Write a short Python timeline. Get a fully editable .pptx with <strong>native PowerPoint animations</strong> — not videos pretending to be slides — plus synthesized soundtracks, 60 fps motion, and a preview/QA pipeline that runs <strong>without PowerPoint</strong>.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/claptbyvinny/kinetideck">View on GitHub</a>
+      <a class="btn btn-ghost" href="https://github.com/claptbyvinny/kinetideck/releases/latest">Download demo decks</a>
+    </div>
+    <img class="demo" src="https://raw.githubusercontent.com/claptbyvinny/kinetideck/main/assets/demo.gif" alt="KinetiDeck demo animation">
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>What's inside</h2>
+    <div class="grid">
+      <div class="card"><h3>Native animation compiler</h3><p>Timeline API compiled to real .pptx animation XML — every effect editable in PowerPoint afterward.</p></div>
+      <div class="card"><h3>60 fps motion</h3><p>Frame-accurate Pillow/NumPy motion renderer for particles, easing, and sequences baked as video or GIF.</p></div>
+      <div class="card"><h3>Procedural sound studio</h3><p>Whooshes, chimes, pads, impacts — synthesized cues locked to your timeline's exact milliseconds.</p></div>
+      <div class="card"><h3>Preview &amp; QA pipeline</h3><p>Preview video, storyboard contact sheets, motion telemetry, and a review report — no PowerPoint install needed.</p></div>
+      <div class="card"><h3>Agent-first</h3><p>Ships AGENTS.md: a complete operating manual for AI agents to plan, build, review, and iterate decks.</p></div>
+      <div class="card"><h3>Verified</h3><p>Timing rules validated against real PowerPoint ground-truth XML; Python 3.11+ (verified on 3.14), Windows/macOS/Linux.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Install &amp; run</h2>
+    <pre><code>git clone https://github.com/claptbyvinny/kinetideck.git
+cd kinetideck
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e ".[dev]"
+kd doctor
+kd demo          # builds the 8-slide showcase + full review</code></pre>
+    <p>Watch it happen: <a href="https://github.com/claptbyvinny/kinetideck/releases/download/v0.2.0/demo_preview.mp4">demo_preview.mp4</a> · <a href="https://github.com/claptbyvinny/kinetideck/releases/download/v0.2.0/fighters_preview.mp4">fighters_preview.mp4</a> · <a href="https://github.com/claptbyvinny/kinetideck/releases/download/v0.2.0/napoleon_preview.mp4">napoleon_preview.mp4</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>10 lines = an animated slide</h2>
+    <pre><code>from kinetideck import Deck, Theme, path_circle
+from kinetideck.synth import SoundCue, make_soundtrack
+
+theme = Theme.midnight()
+deck = Deck("Demo", theme=theme)
+s = deck.add_slide(transition="fade", transition_ms=500)
+
+s.text("Attention!", 0.8, 0.8, 9, 1.2, size=72, bold=True, name="title")
+s.rect(0.8, 2.6, 3.4, 1.8, fill="#131D38", line="#5EEAD4", radius=0.22, text="Card", name="card")
+
+tl = s.animate(auto=True)
+tl.click("title", "fade", duration=600, label="title")
+tl.after_prev("card", "fly", direction="bottom", duration=500, ease="out")
+
+deck.save("out/example.pptx")</code></pre>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://github.com/claptbyvinny/kinetideck">github.com/claptbyvinny/kinetideck</a> · <a href="https://github.com/claptbyvinny/kinetideck/releases/latest">Releases</a> · MIT-style workspace, see LICENSE</p>
+  </div>
+</footer>
+</body>
+</html>
